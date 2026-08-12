@@ -1,0 +1,2177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="JITUME TVET – Skills. Opportunities. Impact. National public website for digital skills, programmes, centres and opportunities for Kenyan youth.">
+  <title>JITUME TVET | Skills. Opportunities. Impact.</title>
+  <style>
+    /* ========== DESIGN TOKENS ========== */
+    :root {
+      /* Colour – approved primary palette */
+      --color-primary-green: #0B7A3E;
+      --color-primary-green-dark: #085C2E;
+      --color-primary-green-light: #E8F5EE;
+      --color-navy: #0A1F3D;
+      --color-navy-dark: #061428;
+      --color-lime: #B8E000;
+      --color-red: #C8102E;
+      --color-red-light: #FDE8EB;
+
+      /* Neutrals */
+      --color-white: #FFFFFF;
+      --color-grey-50: #F8FAFC;
+      --color-grey-100: #F1F5F9;
+      --color-grey-200: #E2E8F0;
+      --color-grey-300: #CBD5E1;
+      --color-grey-500: #64748B;
+      --color-grey-700: #334155;
+      --color-grey-900: #0F172A;
+
+      /* Semantic */
+      --color-success: #0B7A3E;
+      --color-info: #0369A1;
+      --color-warning: #B45309;
+      --color-error: #C8102E;
+
+      /* Typography */
+      --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+      --fs-xs: 0.75rem;
+      --fs-sm: 0.875rem;
+      --fs-base: 1rem;
+      --fs-lg: 1.125rem;
+      --fs-xl: 1.25rem;
+      --fs-2xl: 1.5rem;
+      --fs-3xl: 1.875rem;
+      --fs-4xl: 2.25rem;
+      --fs-5xl: 3rem;
+      --lh-tight: 1.25;
+      --lh-normal: 1.5;
+      --lh-relaxed: 1.65;
+
+      /* Spacing – 4px base */
+      --space-1: 0.25rem;   /* 4 */
+      --space-2: 0.5rem;    /* 8 */
+      --space-3: 0.75rem;   /* 12 */
+      --space-4: 1rem;      /* 16 */
+      --space-5: 1.25rem;   /* 20 */
+      --space-6: 1.5rem;    /* 24 */
+      --space-8: 2rem;      /* 32 */
+      --space-10: 2.5rem;   /* 40 */
+      --space-12: 3rem;     /* 48 */
+      --space-16: 4rem;     /* 64 */
+      --space-20: 5rem;     /* 80 */
+      --space-24: 6rem;     /* 96 */
+
+      /* Containers */
+      --container-narrow: 40rem;
+      --container-content: 48rem;
+      --container-wide: 72rem;
+      --container-full: 90rem;
+      --side-padding: 1rem;
+
+      /* Borders / radii */
+      --radius-sm: 0.25rem;
+      --radius-md: 0.5rem;
+      --radius-lg: 0.75rem;
+      --radius-xl: 1rem;
+      --radius-full: 9999px;
+      --border-width: 1px;
+
+      /* Motion */
+      --duration-fast: 150ms;
+      --duration-normal: 250ms;
+      --duration-slow: 400ms;
+      --ease: cubic-bezier(0.4, 0, 0.2, 1);
+
+      /* Shadows */
+      --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+      --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+      --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+
+      /* Focus */
+      --focus-ring: 0 0 0 3px var(--color-lime);
+    }
+
+    @media (min-width: 768px) {
+      :root { --side-padding: 1.5rem; }
+    }
+    @media (min-width: 1024px) {
+      :root { --side-padding: 2rem; }
+    }
+
+    /* ========== RESET & BASE ========== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+    body {
+      font-family: var(--font-sans);
+      font-size: var(--fs-base);
+      line-height: var(--lh-normal);
+      color: var(--color-grey-900);
+      background: var(--color-white);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    img { max-width: 100%; height: auto; display: block; }
+    a { color: var(--color-primary-green); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+    a:hover { color: var(--color-primary-green-dark); }
+    ul, ol { list-style: none; }
+    button, input, select, textarea { font: inherit; }
+    :focus-visible {
+      outline: 3px solid var(--color-lime);
+      outline-offset: 2px;
+    }
+    .sr-only {
+      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+    }
+
+    /* ========== LAYOUT ========== */
+    .container {
+      width: 100%;
+      max-width: var(--container-wide);
+      margin-inline: auto;
+      padding-inline: var(--side-padding);
+    }
+    .container--narrow { max-width: var(--container-narrow); }
+    .container--content { max-width: var(--container-content); }
+    .container--full { max-width: var(--container-full); }
+
+    /* ========== SKIP LINK ========== */
+    .skip-link {
+      position: absolute;
+      top: -100%;
+      left: var(--space-4);
+      z-index: 1000;
+      background: var(--color-navy);
+      color: var(--color-white);
+      padding: var(--space-3) var(--space-4);
+      border-radius: var(--radius-md);
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .skip-link:focus {
+      top: var(--space-4);
+    }
+
+    /* ========== MASTHEAD ========== */
+    .masthead {
+      background: var(--color-navy-dark);
+      color: var(--color-grey-300);
+      font-size: var(--fs-xs);
+      padding: var(--space-2) 0;
+    }
+    .masthead__inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-2);
+    }
+    .masthead a { color: var(--color-grey-300); text-decoration: none; }
+    .masthead a:hover { color: var(--color-white); }
+
+    /* ========== HEADER ========== */
+    .site-header {
+      background: var(--color-navy);
+      color: var(--color-white);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: var(--shadow-md);
+    }
+    .header__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-4);
+      padding-block: var(--space-3);
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      text-decoration: none;
+      color: var(--color-white);
+      font-weight: 700;
+      font-size: var(--fs-lg);
+    }
+    .logo__mark {
+      width: 40px;
+      height: 40px;
+      background: var(--color-primary-green);
+      border-radius: var(--radius-md);
+      display: grid;
+      place-items: center;
+      font-size: var(--fs-sm);
+      font-weight: 800;
+      color: var(--color-white);
+      flex-shrink: 0;
+    }
+    .logo__text span { display: block; font-size: var(--fs-xs); font-weight: 400; opacity: 0.8; }
+
+    /* Nav */
+    .nav-toggle {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      background: transparent;
+      border: 2px solid transparent;
+      border-radius: var(--radius-md);
+      color: var(--color-white);
+      cursor: pointer;
+    }
+    .nav-toggle:hover, .nav-toggle:focus-visible {
+      border-color: var(--color-lime);
+      background: rgba(255,255,255,0.08);
+    }
+    .nav-toggle[aria-expanded="true"] .nav-toggle__icon { display: none; }
+    .nav-toggle[aria-expanded="true"] .nav-toggle__close { display: block; }
+    .nav-toggle__close { display: none; }
+
+    .primary-nav {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      background: var(--color-navy);
+      padding: var(--space-4);
+      box-shadow: var(--shadow-lg);
+    }
+    .primary-nav.is-open { display: block; }
+    .primary-nav ul {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-1);
+    }
+    .primary-nav a {
+      display: block;
+      padding: var(--space-3) var(--space-4);
+      color: var(--color-white);
+      text-decoration: none;
+      border-radius: var(--radius-md);
+      font-weight: 500;
+    }
+    .primary-nav a:hover,
+    .primary-nav a[aria-current="page"] {
+      background: rgba(255,255,255,0.1);
+      color: var(--color-lime);
+    }
+    .nav-actions {
+      display: none;
+      align-items: center;
+      gap: var(--space-3);
+    }
+
+    @media (min-width: 1024px) {
+      .nav-toggle { display: none; }
+      .primary-nav {
+        display: block;
+        position: static;
+        padding: 0;
+        box-shadow: none;
+        background: transparent;
+      }
+      .primary-nav ul {
+        flex-direction: row;
+        gap: var(--space-1);
+      }
+      .primary-nav a { padding: var(--space-2) var(--space-3); }
+      .nav-actions { display: flex; }
+    }
+
+    /* ========== BUTTONS ========== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-2);
+      padding: var(--space-3) var(--space-5);
+      font-weight: 600;
+      font-size: var(--fs-sm);
+      line-height: 1.25;
+      border-radius: var(--radius-md);
+      border: 2px solid transparent;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background var(--duration-fast) var(--ease),
+                  border-color var(--duration-fast) var(--ease),
+                  color var(--duration-fast) var(--ease);
+      min-height: 44px;
+    }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn--primary {
+      background: var(--color-primary-green);
+      color: var(--color-white);
+      border-color: var(--color-primary-green);
+    }
+    .btn--primary:hover:not(:disabled) {
+      background: var(--color-primary-green-dark);
+      border-color: var(--color-primary-green-dark);
+      color: var(--color-white);
+    }
+    .btn--secondary {
+      background: transparent;
+      color: var(--color-white);
+      border-color: var(--color-white);
+    }
+    .btn--secondary:hover:not(:disabled) {
+      background: rgba(255,255,255,0.1);
+    }
+    .btn--outline {
+      background: transparent;
+      color: var(--color-primary-green);
+      border-color: var(--color-primary-green);
+    }
+    .btn--outline:hover:not(:disabled) {
+      background: var(--color-primary-green-light);
+    }
+    .btn--lime {
+      background: var(--color-lime);
+      color: var(--color-navy);
+      border-color: var(--color-lime);
+    }
+    .btn--lime:hover:not(:disabled) {
+      background: #a0c800;
+      border-color: #a0c800;
+    }
+    .btn--sm { padding: var(--space-2) var(--space-3); min-height: 36px; font-size: var(--fs-xs); }
+    .btn--block { width: 100%; }
+
+    /* ========== HERO ========== */
+    .hero {
+      background: linear-gradient(135deg, var(--color-navy) 0%, var(--color-navy-dark) 100%);
+      color: var(--color-white);
+      padding: var(--space-12) 0 var(--space-16);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 80% 20%, rgba(11,122,62,0.25) 0%, transparent 50%);
+      pointer-events: none;
+    }
+    .hero__content { position: relative; z-index: 1; max-width: 40rem; }
+    .hero__eyebrow {
+      display: inline-block;
+      font-size: var(--fs-sm);
+      font-weight: 600;
+      color: var(--color-lime);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: var(--space-3);
+    }
+    .hero h1 {
+      font-size: clamp(1.875rem, 5vw, 3rem);
+      line-height: var(--lh-tight);
+      margin-bottom: var(--space-4);
+      font-weight: 800;
+    }
+    .hero__lead {
+      font-size: var(--fs-lg);
+      line-height: var(--lh-relaxed);
+      opacity: 0.9;
+      margin-bottom: var(--space-8);
+    }
+    .hero__actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-3);
+    }
+
+    /* ========== SECTIONS ========== */
+    .section {
+      padding: var(--space-12) 0;
+    }
+    .section--alt { background: var(--color-grey-50); }
+    .section__header {
+      margin-bottom: var(--space-8);
+      max-width: 40rem;
+    }
+    .section__header h2 {
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      line-height: var(--lh-tight);
+      margin-bottom: var(--space-3);
+      color: var(--color-navy);
+    }
+    .section__header p {
+      color: var(--color-grey-700);
+      font-size: var(--fs-lg);
+    }
+    .section__actions {
+      margin-top: var(--space-8);
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-3);
+    }
+
+    /* ========== QUICK ACTIONS ========== */
+    .quick-actions {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-4);
+      margin-top: calc(var(--space-12) * -1);
+      position: relative;
+      z-index: 2;
+    }
+    @media (min-width: 640px) {
+      .quick-actions { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (min-width: 1024px) {
+      .quick-actions { grid-template-columns: repeat(4, 1fr); }
+    }
+    .quick-card {
+      background: var(--color-white);
+      border: 1px solid var(--color-grey-200);
+      border-radius: var(--radius-lg);
+      padding: var(--space-6);
+      box-shadow: var(--shadow-md);
+      text-decoration: none;
+      color: inherit;
+      transition: transform var(--duration-fast) var(--ease), box-shadow var(--duration-fast) var(--ease);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+    }
+    .quick-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-lg);
+      border-color: var(--color-primary-green);
+    }
+    .quick-card__icon {
+      width: 48px;
+      height: 48px;
+      background: var(--color-primary-green-light);
+      color: var(--color-primary-green);
+      border-radius: var(--radius-md);
+      display: grid;
+      place-items: center;
+      font-size: 1.5rem;
+    }
+    .quick-card h3 {
+      font-size: var(--fs-lg);
+      color: var(--color-navy);
+    }
+    .quick-card p {
+      font-size: var(--fs-sm);
+      color: var(--color-grey-700);
+      flex: 1;
+    }
+    .quick-card__link {
+      font-size: var(--fs-sm);
+      font-weight: 600;
+      color: var(--color-primary-green);
+    }
+
+    /* ========== CARDS ========== */
+    .card-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-6);
+    }
+    @media (min-width: 640px) {
+      .card-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (min-width: 1024px) {
+      .card-grid--3 { grid-template-columns: repeat(3, 1fr); }
+      .card-grid--4 { grid-template-columns: repeat(4, 1fr); }
+    }
+    .card {
+      background: var(--color-white);
+      border: 1px solid var(--color-grey-200);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: box-shadow var(--duration-fast) var(--ease);
+    }
+    .card:hover { box-shadow: var(--shadow-md); }
+    .card__media {
+      aspect-ratio: 16 / 9;
+      background: var(--color-grey-200);
+      position: relative;
+      overflow: hidden;
+    }
+    .card__media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .card__badge {
+      position: absolute;
+      top: var(--space-3);
+      left: var(--space-3);
+      background: var(--color-primary-green);
+      color: var(--color-white);
+      font-size: var(--fs-xs);
+      font-weight: 600;
+      padding: var(--space-1) var(--space-2);
+      border-radius: var(--radius-sm);
+    }
+    .card__body {
+      padding: var(--space-5);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+      flex: 1;
+    }
+    .card__meta {
+      font-size: var(--fs-xs);
+      color: var(--color-grey-500);
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2);
+    }
+    .card h3 {
+      font-size: var(--fs-lg);
+      color: var(--color-navy);
+      line-height: var(--lh-tight);
+    }
+    .card p {
+      font-size: var(--fs-sm);
+      color: var(--color-grey-700);
+      flex: 1;
+    }
+    .card__footer {
+      padding: var(--space-4) var(--space-5);
+      border-top: 1px solid var(--color-grey-100);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-3);
+    }
+
+    /* ========== STATS ========== */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: var(--space-6);
+    }
+    @media (min-width: 768px) {
+      .stats { grid-template-columns: repeat(4, 1fr); }
+    }
+    .stat {
+      text-align: center;
+    }
+    .stat__value {
+      font-size: clamp(1.75rem, 4vw, 2.5rem);
+      font-weight: 800;
+      color: var(--color-primary-green);
+      line-height: 1;
+      margin-bottom: var(--space-2);
+    }
+    .stat__label {
+      font-size: var(--fs-sm);
+      color: var(--color-grey-700);
+      font-weight: 500;
+    }
+
+    /* ========== CENTRE FINDER ========== */
+    .finder {
+      background: var(--color-white);
+      border: 1px solid var(--color-grey-200);
+      border-radius: var(--radius-lg);
+      padding: var(--space-6);
+      box-shadow: var(--shadow-sm);
+    }
+    .finder__form {
+      display: grid;
+      gap: var(--space-4);
+    }
+    @media (min-width: 768px) {
+      .finder__form {
+        grid-template-columns: 1fr 1fr auto;
+        align-items: end;
+      }
+    }
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+    }
+    .form-group label {
+      font-size: var(--fs-sm);
+      font-weight: 600;
+      color: var(--color-grey-700);
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      padding: var(--space-3) var(--space-4);
+      border: 1px solid var(--color-grey-300);
+      border-radius: var(--radius-md);
+      background: var(--color-white);
+      min-height: 44px;
+      width: 100%;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--color-primary-green);
+      box-shadow: 0 0 0 3px rgba(11,122,62,0.2);
+      outline: none;
+    }
+    .form-group .hint {
+      font-size: var(--fs-xs);
+      color: var(--color-grey-500);
+    }
+    .form-group .error-msg {
+      font-size: var(--fs-xs);
+      color: var(--color-error);
+      display: none;
+    }
+    .form-group.is-invalid input,
+    .form-group.is-invalid select,
+    .form-group.is-invalid textarea {
+      border-color: var(--color-error);
+    }
+    .form-group.is-invalid .error-msg { display: block; }
+
+    /* ========== PARTNER STRIP ========== */
+    .partners {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-8);
+      opacity: 0.7;
+    }
+    .partners span {
+      font-size: var(--fs-sm);
+      font-weight: 600;
+      color: var(--color-grey-500);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    /* ========== HELP CTA ========== */
+    .help-cta {
+      background: var(--color-primary-green);
+      color: var(--color-white);
+      border-radius: var(--radius-xl);
+      padding: var(--space-10) var(--space-6);
+      text-align: center;
+    }
+    .help-cta h2 {
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      margin-bottom: var(--space-3);
+    }
+    .help-cta p {
+      opacity: 0.95;
+      margin-bottom: var(--space-6);
+      max-width: 32rem;
+      margin-inline: auto;
+    }
+    .help-cta .btn--lime { color: var(--color-navy); }
+
+    /* ========== FOOTER ========== */
+    .site-footer {
+      background: var(--color-navy-dark);
+      color: var(--color-grey-300);
+      padding: var(--space-12) 0 var(--space-6);
+      margin-top: auto;
+    }
+    .footer__grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-8);
+      margin-bottom: var(--space-10);
+    }
+    @media (min-width: 640px) {
+      .footer__grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (min-width: 1024px) {
+      .footer__grid { grid-template-columns: 2fr 1fr 1fr 1fr; }
+    }
+    .footer__brand p {
+      margin-top: var(--space-3);
+      font-size: var(--fs-sm);
+      max-width: 20rem;
+    }
+    .footer__col h3 {
+      color: var(--color-white);
+      font-size: var(--fs-sm);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: var(--space-4);
+    }
+    .footer__col ul {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+    }
+    .footer__col a {
+      color: var(--color-grey-300);
+      text-decoration: none;
+      font-size: var(--fs-sm);
+    }
+    .footer__col a:hover { color: var(--color-lime); }
+    .footer__bottom {
+      border-top: 1px solid rgba(255,255,255,0.1);
+      padding-top: var(--space-6);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-4);
+      font-size: var(--fs-xs);
+    }
+    .footer__bottom a { color: var(--color-grey-300); }
+
+    /* ========== PAGE TEMPLATES (hidden by default) ========== */
+    .page { display: none; }
+    .page.is-active { display: block; }
+
+    /* Breadcrumbs */
+    .breadcrumbs {
+      padding: var(--space-4) 0;
+      font-size: var(--fs-sm);
+    }
+    .breadcrumbs ol {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2);
+      align-items: center;
+    }
+    .breadcrumbs li:not(:last-child)::after {
+      content: "/";
+      margin-left: var(--space-2);
+      color: var(--color-grey-500);
+    }
+    .breadcrumbs a { color: var(--color-grey-700); text-decoration: none; }
+    .breadcrumbs a:hover { color: var(--color-primary-green); }
+    .breadcrumbs [aria-current] { color: var(--color-grey-900); font-weight: 600; }
+
+    /* Listing filters */
+    .filters {
+      background: var(--color-grey-50);
+      border: 1px solid var(--color-grey-200);
+      border-radius: var(--radius-lg);
+      padding: var(--space-5);
+      margin-bottom: var(--space-6);
+    }
+    .filters__row {
+      display: grid;
+      gap: var(--space-4);
+    }
+    @media (min-width: 768px) {
+      .filters__row {
+        grid-template-columns: repeat(3, 1fr) auto;
+        align-items: end;
+      }
+    }
+    .result-count {
+      font-size: var(--fs-sm);
+      color: var(--color-grey-700);
+      margin-bottom: var(--space-4);
+    }
+
+    /* Form page */
+    .form-card {
+      background: var(--color-white);
+      border: 1px solid var(--color-grey-200);
+      border-radius: var(--radius-lg);
+      padding: var(--space-8);
+      max-width: 36rem;
+      margin-inline: auto;
+    }
+    .form-card h1 {
+      font-size: var(--fs-2xl);
+      color: var(--color-navy);
+      margin-bottom: var(--space-2);
+    }
+    .form-card .privacy {
+      font-size: var(--fs-sm);
+      color: var(--color-grey-700);
+      margin-bottom: var(--space-6);
+      padding: var(--space-4);
+      background: var(--color-grey-50);
+      border-radius: var(--radius-md);
+    }
+    .error-summary {
+      background: var(--color-red-light);
+      border: 1px solid var(--color-error);
+      border-radius: var(--radius-md);
+      padding: var(--space-4);
+      margin-bottom: var(--space-6);
+      display: none;
+    }
+    .error-summary.is-visible { display: block; }
+    .error-summary h2 {
+      font-size: var(--fs-base);
+      color: var(--color-error);
+      margin-bottom: var(--space-2);
+    }
+    .error-summary ul {
+      list-style: disc;
+      padding-left: var(--space-5);
+      font-size: var(--fs-sm);
+    }
+    .error-summary a { color: var(--color-error); }
+    .checkbox-group {
+      display: flex;
+      gap: var(--space-3);
+      align-items: flex-start;
+    }
+    .checkbox-group input { width: auto; min-height: auto; margin-top: 0.25rem; }
+    .success-panel {
+      text-align: center;
+      padding: var(--space-10) var(--space-4);
+      display: none;
+    }
+    .success-panel.is-visible { display: block; }
+    .success-panel__icon {
+      width: 64px;
+      height: 64px;
+      background: var(--color-primary-green-light);
+      color: var(--color-primary-green);
+      border-radius: var(--radius-full);
+      display: grid;
+      place-items: center;
+      font-size: 2rem;
+      margin: 0 auto var(--space-4);
+    }
+    .ref-number {
+      font-family: ui-monospace, monospace;
+      font-size: var(--fs-xl);
+      font-weight: 700;
+      color: var(--color-navy);
+      background: var(--color-grey-100);
+      padding: var(--space-2) var(--space-4);
+      border-radius: var(--radius-md);
+      display: inline-block;
+      margin: var(--space-4) 0;
+    }
+
+    /* Empty / loading states */
+    .empty-state {
+      text-align: center;
+      padding: var(--space-12) var(--space-4);
+      color: var(--color-grey-700);
+    }
+    .empty-state h3 { color: var(--color-navy); margin-bottom: var(--space-2); }
+
+    /* Verified badge */
+    .verified {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-1);
+      font-size: var(--fs-xs);
+      font-weight: 600;
+      color: var(--color-primary-green);
+      background: var(--color-primary-green-light);
+      padding: var(--space-1) var(--space-2);
+      border-radius: var(--radius-sm);
+    }
+
+    /* Back to top */
+    .back-to-top {
+      position: fixed;
+      bottom: var(--space-6);
+      right: var(--space-6);
+      width: 48px;
+      height: 48px;
+      background: var(--color-navy);
+      color: var(--color-white);
+      border: none;
+      border-radius: var(--radius-full);
+      box-shadow: var(--shadow-lg);
+      cursor: pointer;
+      display: none;
+      place-items: center;
+      z-index: 50;
+    }
+    .back-to-top.is-visible { display: grid; }
+    .back-to-top:hover { background: var(--color-primary-green); }
+
+    /* Utility */
+    .text-center { text-align: center; }
+    .mt-4 { margin-top: var(--space-4); }
+    .mb-4 { margin-bottom: var(--space-4); }
+    .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
+  </style>
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <!-- Government / Initiative Masthead -->
+  <div class="masthead" role="banner">
+    <div class="container masthead__inner">
+      <span>Republic of Kenya · Ministry of Information, Communications and the Digital Economy</span>
+      <div style="display:flex;gap:1rem;align-items:center;">
+        <a href="#language" id="lang-switch" aria-label="Language switch (English / Kiswahili ready)">English</a>
+        <span aria-hidden="true">|</span>
+        <a href="#accessibility">Accessibility</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Site Header -->
+  <header class="site-header">
+    <div class="container header__inner">
+      <a href="#" class="logo" data-nav="home" aria-label="JITUME TVET home">
+        <span class="logo__mark" aria-hidden="true">JT</span>
+        <span class="logo__text">JITUME <span>Skills · Opportunities · Impact</span></span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-controls="primary-nav" aria-expanded="false" id="nav-toggle">
+        <span class="sr-only">Menu</span>
+        <svg class="nav-toggle__icon" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        <svg class="nav-toggle__close" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M6 18L18 6"/></svg>
+      </button>
+
+      <nav class="primary-nav" id="primary-nav" aria-label="Primary">
+        <ul>
+          <li><a href="#" data-nav="home" aria-current="page">Home</a></li>
+          <li><a href="#" data-nav="about">About</a></li>
+          <li><a href="#" data-nav="programmes">Programmes</a></li>
+          <li><a href="#" data-nav="opportunities">Opportunities</a></li>
+          <li><a href="#" data-nav="centres">Centres</a></li>
+          <li><a href="#" data-nav="get-involved">Get involved</a></li>
+          <li><a href="#" data-nav="impact">Impact</a></li>
+          <li><a href="#" data-nav="contact">Contact</a></li>
+          <li><a href="#" data-nav="login">Login</a></li>
+          <li><a href="#" data-nav="signup">Sign up</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="btn btn--sm btn--secondary" id="search-trigger" aria-label="Open search">Search</button>
+        <a href="#" class="btn btn--sm btn--secondary" data-nav="login">Login</a>
+        <a href="#" class="btn btn--sm btn--lime" data-nav="signup">Sign up</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ========== HOME PAGE ========== -->
+    <div class="page is-active" id="page-home" data-page="home">
+      <section class="hero" aria-labelledby="hero-heading">
+        <div class="container">
+          <div class="hero__content">
+            <span class="hero__eyebrow">National Digital Skills Initiative</span>
+            <h1 id="hero-heading">Skills. Opportunities. Impact.</h1>
+            <p class="hero__lead">Empowering Kenyan youth with digital skills, verified centres and real opportunities through TVET institutions across the country.</p>
+            <div class="hero__actions">
+              <a href="#" class="btn btn--lime" data-nav="programmes">Explore programmes</a>
+              <a href="#" class="btn btn--secondary" data-nav="centres">Find a centre</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="container">
+        <div class="quick-actions" role="navigation" aria-label="Quick actions">
+          <a href="#" class="quick-card" data-nav="programmes">
+            <div class="quick-card__icon" aria-hidden="true">📚</div>
+            <h3>Programmes</h3>
+            <p>Discover digital skills courses and pathways available at Jitume hubs.</p>
+            <span class="quick-card__link">Browse catalogue →</span>
+          </a>
+          <a href="#" class="quick-card" data-nav="opportunities">
+            <div class="quick-card__icon" aria-hidden="true">💼</div>
+            <h3>Opportunities</h3>
+            <p>Current and upcoming training, jobs and digital work opportunities.</p>
+            <span class="quick-card__link">View openings →</span>
+          </a>
+          <a href="#" class="quick-card" data-nav="centres">
+            <div class="quick-card__icon" aria-hidden="true">📍</div>
+            <h3>Find a centre</h3>
+            <p>Locate verified Jitume Digital Hubs and TVET centres near you.</p>
+            <span class="quick-card__link">Search centres →</span>
+          </a>
+          <a href="#" class="quick-card" data-nav="get-involved">
+            <div class="quick-card__icon" aria-hidden="true">🤝</div>
+            <h3>Get involved</h3>
+            <p>Learners, volunteers, trainers and partners — start here.</p>
+            <span class="quick-card__link">Choose your path →</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Programme summary -->
+      <section class="section" aria-labelledby="prog-heading">
+        <div class="container">
+          <div class="section__header">
+            <h2 id="prog-heading">Featured programmes</h2>
+            <p>Practical digital skills training delivered through accredited TVET institutions.</p>
+          </div>
+          <div class="card-grid card-grid--3">
+            <article class="card">
+              <div class="card__media">
+                <div style="width:100%;height:100%;background:linear-gradient(135deg,#0B7A3E,#0A1F3D);display:grid;place-items:center;color:#fff;font-size:2rem;" aria-hidden="true">💻</div>
+                <span class="card__badge">Open</span>
+              </div>
+              <div class="card__body">
+                <div class="card__meta"><span>Digital skills</span> · <span>8–12 weeks</span></div>
+                <h3>Basic Digital Literacy</h3>
+                <p>Foundational computer skills, internet safety and productivity tools for everyday work.</p>
+              </div>
+              <div class="card__footer">
+                <span class="verified">✓ Verified</span>
+                <a href="#" class="btn btn--sm btn--outline" data-nav="programmes">Details</a>
+              </div>
+            </article>
+            <article class="card">
+              <div class="card__media">
+                <div style="width:100%;height:100%;background:linear-gradient(135deg,#0369A1,#0A1F3D);display:grid;place-items:center;color:#fff;font-size:2rem;" aria-hidden="true">🎨</div>
+                <span class="card__badge">Open</span>
+              </div>
+              <div class="card__body">
+                <div class="card__meta"><span>Creative</span> · <span>10 weeks</span></div>
+                <h3>Digital Marketing & Content</h3>
+                <p>Social media, content creation, branding and online advertising skills.</p>
+              </div>
+              <div class="card__footer">
+                <span class="verified">✓ Verified</span>
+                <a href="#" class="btn btn--sm btn--outline" data-nav="programmes">Details</a>
+              </div>
+            </article>
+            <article class="card">
+              <div class="card__media">
+                <div style="width:100%;height:100%;background:linear-gradient(135deg,#B45309,#0A1F3D);display:grid;place-items:center;color:#fff;font-size:2rem;" aria-hidden="true">📊</div>
+                <span class="card__badge">Upcoming</span>
+              </div>
+              <div class="card__body">
+                <div class="card__meta"><span>Data</span> · <span>12 weeks</span></div>
+                <h3>Data Analytics Fundamentals</h3>
+                <p>Introduction to data handling, visualisation and analysis for digital work.</p>
+              </div>
+              <div class="card__footer">
+                <span class="verified">✓ Verified</span>
+                <a href="#" class="btn btn--sm btn--outline" data-nav="programmes">Details</a>
+              </div>
+            </article>
+          </div>
+          <div class="section__actions">
+            <a href="#" class="btn btn--primary" data-nav="programmes">View all programmes</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Featured opportunities -->
+      <section class="section section--alt" aria-labelledby="opp-heading">
+        <div class="container">
+          <div class="section__header">
+            <h2 id="opp-heading">Current opportunities</h2>
+            <p>Open calls, training cohorts and digital job linkages.</p>
+          </div>
+          <div class="card-grid card-grid--3">
+            <article class="card">
+              <div class="card__body">
+                <div class="card__meta"><span>Training</span> · <span>Closes 30 Sep 2026</span></div>
+                <h3>Jitume Class – Digital Jobs Cohort</h3>
+                <p>Free digital skills training with pathway to online work opportunities.</p>
+              </div>
+              <div class="card__footer">
+                <span class="verified">Open</span>
+                <a href="#" class="btn btn--sm btn--primary" data-nav="opportunities">Apply</a>
+              </div>
+            </article>
+            <article class="card">
+              <div class="card__body">
+                <div class="card__meta"><span>Mentorship</span> · <span>Ongoing</span></div>
+                <h3>Volunteer mentors needed</h3>
+                <p>Support learners with career guidance and digital skills coaching.</p>
+              </div>
+              <div class="card__footer">
+                <span class="verified">Open</span>
+                <a href="#" class="btn btn--sm btn--primary" data-nav="get-involved">Express interest</a>
+              </div>
+            </article>
+            <article class="card">
+              <div class="card__body">
+                <div class="card__meta"><span>Partnership</span> · <span>Rolling</span></div>
+                <h3>Institutional partners</h3>
+                <p>TVET institutions and sponsors can join the national network.</p>
+              </div>
+              <div class="card__footer">
+                <span class="verified">Open</span>
+                <a href="#" class="btn btn--sm btn--primary" data-nav="get-involved">Enquire</a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Centre finder -->
+      <section class="section" aria-labelledby="centre-heading">
+        <div class="container">
+          <div class="section__header">
+            <h2 id="centre-heading">Find a Jitume centre</h2>
+            <p>Search verified Digital Hubs and TVET centres by county or service.</p>
+          </div>
+          <div class="finder">
+            <form class="finder__form" id="centre-finder-form" action="#" method="get">
+              <div class="form-group">
+                <label for="county">County</label>
+                <select id="county" name="county">
+                  <option value="">All counties</option>
+                  <option value="nairobi">Nairobi</option>
+                  <option value="mombasa">Mombasa</option>
+                  <option value="kisumu">Kisumu</option>
+                  <option value="nakuru">Nakuru</option>
+                  <option value="uasin-gishu">Uasin Gishu</option>
+                  <option value="kiambu">Kiambu</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="service">Service</label>
+                <select id="service" name="service">
+                  <option value="">Any service</option>
+                  <option value="training">Training</option>
+                  <option value="work-hub">Work hub / Kazi</option>
+                  <option value="accessibility">Accessibility support</option>
+                </select>
+              </div>
+              <button type="submit" class="btn btn--primary">Search centres</button>
+            </form>
+          </div>
+          <div class="section__actions">
+            <a href="#" class="btn btn--outline" data-nav="centres">View full directory</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Impact -->
+      <section class="section section--alt" aria-labelledby="impact-heading">
+        <div class="container">
+          <div class="section__header text-center" style="margin-inline:auto;">
+            <h2 id="impact-heading">National impact</h2>
+            <p>Approved aggregate results from the Jitume Digital Enablement Programme.</p>
+          </div>
+          <div class="stats">
+            <div class="stat">
+              <div class="stat__value">350+</div>
+              <div class="stat__label">Digital Hubs</div>
+            </div>
+            <div class="stat">
+              <div class="stat__value">240k+</div>
+              <div class="stat__label">Youth trained</div>
+            </div>
+            <div class="stat">
+              <div class="stat__value">92k+</div>
+              <div class="stat__label">Job linkages</div>
+            </div>
+            <div class="stat">
+              <div class="stat__value">47</div>
+              <div class="stat__label">Counties reached</div>
+            </div>
+          </div>
+          <div class="section__actions" style="justify-content:center;">
+            <a href="#" class="btn btn--outline" data-nav="impact">View impact dashboard</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Stories -->
+      <section class="section" aria-labelledby="stories-heading">
+        <div class="container">
+          <div class="section__header">
+            <h2 id="stories-heading">Success stories</h2>
+            <p>Verified stories from participants and institutions.</p>
+          </div>
+          <div class="card-grid card-grid--3">
+            <article class="card">
+              <div class="card__body">
+                <div class="card__meta">Learner · Nairobi</div>
+                <h3>“I now earn from digital work every week.”</h3>
+                <p>After completing Jitume Class, Amina secured online data-entry and content tasks that support her family.</p>
+              </div>
+              <div class="card__footer">
+                <span class="verified">Consented story</span>
+                <a href="#" class="btn btn--sm btn--outline">Read more</a>
+              </div>
+            </article>
+            <article class="card">
+              <div class="card__body">
+                <div class="card__meta">Institution · Eldoret</div>
+                <h3>Hub opens doors for 600+ youth</h3>
+                <p>The National Polytechnic hub has trained hundreds and linked many to sustainable digital income.</p>
+              </div>
+              <div class="card__footer">
+                <span class="verified">Consented story</span>
+                <a href="#" class="btn btn--sm btn--outline">Read more</a>
+              </div>
+            </article>
+            <article class="card">
+              <div class="card__body">
+                <div class="card__meta">Volunteer · Kisumu</div>
+                <h3>Mentoring the next generation</h3>
+                <p>Local professionals are volunteering time to coach learners on freelancing and online safety.</p>
+              </div>
+              <div class="card__footer">
+                <span class="verified">Consented story</span>
+                <a href="#" class="btn btn--sm btn--outline">Read more</a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Updates -->
+      <section class="section section--alt" aria-labelledby="updates-heading">
+        <div class="container">
+          <div class="section__header">
+            <h2 id="updates-heading">News & updates</h2>
+            <p>Official announcements and programme news.</p>
+          </div>
+          <div class="card-grid card-grid--3">
+            <article class="card">
+              <div class="card__body">
+                <div class="card__meta"><time datetime="2026-08-11">11 Aug 2026</time></div>
+                <h3>Two new Digital Hubs launched in Uasin Gishu</h3>
+                <p>PS ICT opens hubs at Rift Valley Technical Training Institute and Kipkabus TTI.</p>
+              </div>
+              <div class="card__footer">
+                <a href="#" class="btn btn--sm btn--outline">Read article</a>
+              </div>
+            </article>
+            <article class="card">
+              <div class="card__body">
+                <div class="card__meta"><time datetime="2026-05-28">28 May 2026</time></div>
+                <h3>Bungoma youth benefit from nine hubs</h3>
+                <p>County hosts nine Jitume Digital Hubs supporting skills and online jobs.</p>
+              </div>
+              <div class="card__footer">
+                <a href="#" class="btn btn--sm btn--outline">Read article</a>
+              </div>
+            </article>
+            <article class="card">
+              <div class="card__body">
+                <div class="card__meta"><time datetime="2026-05-13">13 May 2026</time></div>
+                <h3>Over one million youths targeted</h3>
+                <p>Government scales Jitume labs initiative to reach more young people nationwide.</p>
+              </div>
+              <div class="card__footer">
+                <a href="#" class="btn btn--sm btn--outline">Read article</a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Partner strip -->
+      <section class="section" aria-label="Partners">
+        <div class="container">
+          <div class="partners">
+            <span>In partnership with</span>
+            <span>Ministry of ICT & Digital Economy</span>
+            <span>TVET Authority</span>
+            <span>Technopolis Development Authority</span>
+            <span>Ministry of Education</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Help CTA -->
+      <section class="section">
+        <div class="container">
+          <div class="help-cta">
+            <h2>Need help getting started?</h2>
+            <p>Find answers in our help centre, contact an official channel, or visit a centre near you.</p>
+            <div style="display:flex;flex-wrap:wrap;gap:1rem;justify-content:center;">
+              <a href="#" class="btn btn--lime" data-nav="contact">Contact us</a>
+              <a href="#" class="btn btn--secondary" style="border-color:#fff;">Help & FAQs</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ========== ABOUT PAGE ========== -->
+    <div class="page" id="page-about" data-page="about">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <ol>
+            <li><a href="#" data-nav="home">Home</a></li>
+            <li><span aria-current="page">About JITUME TVET</span></li>
+          </ol>
+        </nav>
+        <article style="max-width:48rem;padding-bottom:var(--space-12);">
+          <h1 style="font-size:var(--fs-3xl);color:var(--color-navy);margin-bottom:var(--space-3);">About JITUME TVET</h1>
+          <p style="font-size:var(--fs-lg);color:var(--color-grey-700);margin-bottom:var(--space-6);">The Jitume Digital Enablement Programme provides Kenyan youth with access to digital services, skills and opportunities for job creation.</p>
+          <p style="margin-bottom:var(--space-4);">“Jitume” is a Swahili word meaning “self-drive” or “push yourself.” The programme encourages young people to take initiative in using digital skills to create employment and income opportunities.</p>
+          <p style="margin-bottom:var(--space-4);">It is delivered through Digital Hubs located primarily in TVET institutions, with components for training (Jitume Class) and work (Jitume Kazi). The initiative is led by the Ministry of Information, Communications and the Digital Economy in partnership with the Technopolis Development Authority and other agencies.</p>
+          <h2 style="font-size:var(--fs-xl);color:var(--color-navy);margin:var(--space-8) 0 var(--space-3);">What we offer</h2>
+          <ul style="list-style:disc;padding-left:var(--space-5);margin-bottom:var(--space-6);">
+            <li>Digital skills training (literacy, marketing, data, freelancing and more)</li>
+            <li>Access to devices and reliable connectivity at hubs</li>
+            <li>Pathways to online and digitally-enabled jobs</li>
+            <li>Mentorship and institutional partnerships</li>
+          </ul>
+          <p class="mt-4"><a href="#" class="btn btn--primary" data-nav="programmes">Explore programmes</a></p>
+        </article>
+      </div>
+    </div>
+
+    <!-- ========== PROGRAMMES LISTING ========== -->
+    <div class="page" id="page-programmes" data-page="programmes">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <ol>
+            <li><a href="#" data-nav="home">Home</a></li>
+            <li><span aria-current="page">Programmes</span></li>
+          </ol>
+        </nav>
+        <header style="margin-bottom:var(--space-6);">
+          <h1 style="font-size:var(--fs-3xl);color:var(--color-navy);">Programme catalogue</h1>
+          <p style="color:var(--color-grey-700);margin-top:var(--space-2);">Discover and filter digital skills programmes offered through Jitume hubs.</p>
+        </header>
+
+        <div class="filters">
+          <form class="filters__row" id="prog-filters" method="get" action="#">
+            <div class="form-group">
+              <label for="audience">Audience</label>
+              <select id="audience" name="audience">
+                <option value="">All</option>
+                <option value="learners">Learners</option>
+                <option value="trainers">Trainers</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="mode">Mode</label>
+              <select id="mode" name="mode">
+                <option value="">All</option>
+                <option value="in-person">In person</option>
+                <option value="blended">Blended</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="status">Status</label>
+              <select id="status" name="status">
+                <option value="">All</option>
+                <option value="open">Open</option>
+                <option value="upcoming">Upcoming</option>
+              </select>
+            </div>
+            <button type="submit" class="btn btn--primary">Apply filters</button>
+          </form>
+        </div>
+
+        <p class="result-count" id="prog-count" aria-live="polite">Showing 3 programmes</p>
+
+        <div class="card-grid card-grid--3" id="prog-results">
+          <article class="card">
+            <div class="card__body">
+              <div class="card__meta">Digital skills · 8–12 weeks</div>
+              <h3>Basic Digital Literacy</h3>
+              <p>Computer fundamentals, internet, email and productivity tools.</p>
+            </div>
+            <div class="card__footer">
+              <span class="verified">Open</span>
+              <a href="#" class="btn btn--sm btn--outline">View details</a>
+            </div>
+          </article>
+          <article class="card">
+            <div class="card__body">
+              <div class="card__meta">Creative · 10 weeks</div>
+              <h3>Digital Marketing & Content</h3>
+              <p>Social media, content creation and online advertising.</p>
+            </div>
+            <div class="card__footer">
+              <span class="verified">Open</span>
+              <a href="#" class="btn btn--sm btn--outline">View details</a>
+            </div>
+          </article>
+          <article class="card">
+            <div class="card__body">
+              <div class="card__meta">Data · 12 weeks</div>
+              <h3>Data Analytics Fundamentals</h3>
+              <p>Data handling, visualisation and analysis basics.</p>
+            </div>
+            <div class="card__footer">
+              <span class="verified">Upcoming</span>
+              <a href="#" class="btn btn--sm btn--outline">View details</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========== OPPORTUNITIES ========== -->
+    <div class="page" id="page-opportunities" data-page="opportunities">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <ol>
+            <li><a href="#" data-nav="home">Home</a></li>
+            <li><span aria-current="page">Opportunities</span></li>
+          </ol>
+        </nav>
+        <header style="margin-bottom:var(--space-6);">
+          <h1 style="font-size:var(--fs-3xl);color:var(--color-navy);">Current opportunities</h1>
+          <p style="color:var(--color-grey-700);margin-top:var(--space-2);">Open, upcoming and closed opportunities. Closed items remain visible for transparency.</p>
+        </header>
+        <div class="card-grid card-grid--3">
+          <article class="card">
+            <div class="card__body">
+              <div class="card__meta">Training · Closes 30 Sep 2026</div>
+              <h3>Jitume Class – Digital Jobs Cohort</h3>
+              <p>Free training with pathway to online work.</p>
+            </div>
+            <div class="card__footer">
+              <span class="verified">Open</span>
+              <a href="#" class="btn btn--sm btn--primary">Apply</a>
+            </div>
+          </article>
+          <article class="card">
+            <div class="card__body">
+              <div class="card__meta">Mentorship · Ongoing</div>
+              <h3>Volunteer mentors</h3>
+              <p>Support learners with guidance and coaching.</p>
+            </div>
+            <div class="card__footer">
+              <span class="verified">Open</span>
+              <a href="#" class="btn btn--sm btn--primary">Express interest</a>
+            </div>
+          </article>
+          <article class="card">
+            <div class="card__body">
+              <div class="card__meta">Partnership · Rolling</div>
+              <h3>Institutional partners</h3>
+              <p>Join the national network as a partner or sponsor.</p>
+            </div>
+            <div class="card__footer">
+              <span class="verified">Open</span>
+              <a href="#" class="btn btn--sm btn--primary">Enquire</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========== CENTRES ========== -->
+    <div class="page" id="page-centres" data-page="centres">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <ol>
+            <li><a href="#" data-nav="home">Home</a></li>
+            <li><span aria-current="page">Centres</span></li>
+          </ol>
+        </nav>
+        <header style="margin-bottom:var(--space-6);">
+          <h1 style="font-size:var(--fs-3xl);color:var(--color-navy);">National centre directory</h1>
+          <p style="color:var(--color-grey-700);margin-top:var(--space-2);">Find verified Jitume Digital Hubs and TVET centres. List is primary; map is an optional enhancement.</p>
+        </header>
+        <div class="finder" style="margin-bottom:var(--space-6);">
+          <form class="finder__form" method="get" action="#">
+            <div class="form-group">
+              <label for="c-county">County</label>
+              <select id="c-county" name="county">
+                <option value="">All counties</option>
+                <option value="nairobi">Nairobi</option>
+                <option value="mombasa">Mombasa</option>
+                <option value="kisumu">Kisumu</option>
+                <option value="nakuru">Nakuru</option>
+                <option value="uasin-gishu">Uasin Gishu</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="c-query">Search by name</label>
+              <input type="search" id="c-query" name="q" placeholder="Centre or institution name">
+            </div>
+            <button type="submit" class="btn btn--primary">Search</button>
+          </form>
+        </div>
+        <p class="result-count">Showing sample centres (demo data)</p>
+        <div class="card-grid card-grid--3">
+          <article class="card">
+            <div class="card__body">
+              <span class="verified" style="margin-bottom:var(--space-2);">✓ Verified centre</span>
+              <h3>Kabete National Technical Polytechnic</h3>
+              <p>Nairobi · Training & Work hub</p>
+            </div>
+            <div class="card__footer">
+              <a href="#" class="btn btn--sm btn--outline">View profile</a>
+            </div>
+          </article>
+          <article class="card">
+            <div class="card__body">
+              <span class="verified" style="margin-bottom:var(--space-2);">✓ Verified centre</span>
+              <h3>Eldoret National Polytechnic</h3>
+              <p>Uasin Gishu · Training & Work hub</p>
+            </div>
+            <div class="card__footer">
+              <a href="#" class="btn btn--sm btn--outline">View profile</a>
+            </div>
+          </article>
+          <article class="card">
+            <div class="card__body">
+              <span class="verified" style="margin-bottom:var(--space-2);">✓ Verified centre</span>
+              <h3>Rift Valley Technical Training Institute</h3>
+              <p>Uasin Gishu · Digital Hub</p>
+            </div>
+            <div class="card__footer">
+              <a href="#" class="btn btn--sm btn--outline">View profile</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========== GET INVOLVED ========== -->
+    <div class="page" id="page-get-involved" data-page="get-involved">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <ol>
+            <li><a href="#" data-nav="home">Home</a></li>
+            <li><span aria-current="page">Get involved</span></li>
+          </ol>
+        </nav>
+        <header style="margin-bottom:var(--space-8);">
+          <h1 style="font-size:var(--fs-3xl);color:var(--color-navy);">Get involved</h1>
+          <p style="color:var(--color-grey-700);margin-top:var(--space-2);max-width:40rem;">Choose the path that matches you — learner, volunteer, trainer or partner.</p>
+        </header>
+        <div class="card-grid card-grid--3">
+          <a href="#" class="quick-card" data-nav="contact">
+            <div class="quick-card__icon" aria-hidden="true">🎓</div>
+            <h3>Learners</h3>
+            <p>Find programmes, centres and how to enrol in Jitume Class.</p>
+            <span class="quick-card__link">Learner routes →</span>
+          </a>
+          <a href="#" class="quick-card" data-nav="contact">
+            <div class="quick-card__icon" aria-hidden="true">🙋</div>
+            <h3>Volunteers & mentors</h3>
+            <p>Express interest in mentoring and supporting learners.</p>
+            <span class="quick-card__link">Express interest →</span>
+          </a>
+          <a href="#" class="quick-card" data-nav="contact">
+            <div class="quick-card__icon" aria-hidden="true">🏫</div>
+            <h3>Trainers & institutions</h3>
+            <p>Institutional participation and trainer pathways.</p>
+            <span class="quick-card__link">Participate →</span>
+          </a>
+          <a href="#" class="quick-card" data-nav="contact">
+            <div class="quick-card__icon" aria-hidden="true">🤝</div>
+            <h3>Partners & sponsors</h3>
+            <p>Partnership and sponsorship enquiries.</p>
+            <span class="quick-card__link">Enquire →</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========== IMPACT ========== -->
+    <div class="page" id="page-impact" data-page="impact">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <ol>
+            <li><a href="#" data-nav="home">Home</a></li>
+            <li><span aria-current="page">Impact</span></li>
+          </ol>
+        </nav>
+        <header style="margin-bottom:var(--space-8);">
+          <h1 style="font-size:var(--fs-3xl);color:var(--color-navy);">National results</h1>
+          <p style="color:var(--color-grey-700);margin-top:var(--space-2);">Approved aggregate national results from the Jitume programme.</p>
+        </header>
+        <div class="stats" style="margin-bottom:var(--space-12);">
+          <div class="stat">
+            <div class="stat__value">350+</div>
+            <div class="stat__label">Digital Hubs</div>
+          </div>
+          <div class="stat">
+            <div class="stat__value">240k+</div>
+            <div class="stat__label">Youth trained</div>
+          </div>
+          <div class="stat">
+            <div class="stat__value">92k+</div>
+            <div class="stat__label">Job linkages</div>
+          </div>
+          <div class="stat">
+            <div class="stat__value">47</div>
+            <div class="stat__label">Counties</div>
+          </div>
+        </div>
+        <p style="color:var(--color-grey-700);">Figures are illustrative for this prototype and would be supplied by the backend as verified aggregate data. County-level breakdowns would appear on a dedicated listing.</p>
+      </div>
+    </div>
+
+    <!-- ========== CONTACT / FORM ========== -->
+    <div class="page" id="page-contact" data-page="contact">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <ol>
+            <li><a href="#" data-nav="home">Home</a></li>
+            <li><span aria-current="page">Contact us</span></li>
+          </ol>
+        </nav>
+
+        <div class="form-card" id="contact-form-wrap">
+          <h1>Contact us</h1>
+          <div class="privacy">
+            <strong>Privacy notice:</strong> We use the information you provide only to respond to your enquiry. Do not include passwords or sensitive personal data. See our <a href="#">privacy notice</a> for full details. A reference number will be issued on successful submission.
+          </div>
+
+          <div class="error-summary" id="error-summary" role="alert" tabindex="-1">
+            <h2>There is a problem</h2>
+            <ul id="error-list"></ul>
+          </div>
+
+          <form id="contact-form" novalidate>
+            <div class="form-group" id="group-name">
+              <label for="full-name">Full name <span aria-hidden="true">*</span></label>
+              <input type="text" id="full-name" name="full_name" autocomplete="name" required aria-required="true">
+              <span class="error-msg" id="error-name">Enter your full name</span>
+            </div>
+            <div class="form-group" id="group-email" style="margin-top:var(--space-4);">
+              <label for="email">Email address <span aria-hidden="true">*</span></label>
+              <input type="email" id="email" name="email" autocomplete="email" required aria-required="true">
+              <span class="hint">We will use this to reply to you.</span>
+              <span class="error-msg" id="error-email">Enter a valid email address</span>
+            </div>
+            <div class="form-group" id="group-subject" style="margin-top:var(--space-4);">
+              <label for="subject">Subject <span aria-hidden="true">*</span></label>
+              <select id="subject" name="subject" required aria-required="true">
+                <option value="">Select a subject</option>
+                <option value="programme">Programme enquiry</option>
+                <option value="centre">Centre / location</option>
+                <option value="volunteer">Volunteer / mentor</option>
+                <option value="partner">Partnership</option>
+                <option value="other">Other</option>
+              </select>
+              <span class="error-msg" id="error-subject">Select a subject</span>
+            </div>
+            <div class="form-group" id="group-message" style="margin-top:var(--space-4);">
+              <label for="message">Message <span aria-hidden="true">*</span></label>
+              <textarea id="message" name="message" rows="5" required aria-required="true"></textarea>
+              <span class="error-msg" id="error-message">Enter your message</span>
+            </div>
+            <div class="form-group" id="group-consent" style="margin-top:var(--space-4);">
+              <div class="checkbox-group">
+                <input type="checkbox" id="consent" name="consent" required aria-required="true">
+                <label for="consent">I agree to the processing of my information as described in the privacy notice. <span aria-hidden="true">*</span></label>
+              </div>
+              <span class="error-msg" id="error-consent">You must agree before submitting</span>
+            </div>
+            <div style="margin-top:var(--space-6);">
+              <button type="submit" class="btn btn--primary btn--block">Send message</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="success-panel" id="success-panel">
+          <div class="success-panel__icon" aria-hidden="true">✓</div>
+          <h2 style="color:var(--color-navy);margin-bottom:var(--space-2);">Message sent</h2>
+          <p>Thank you. Your enquiry has been received.</p>
+          <p class="ref-number" id="ref-number">JIT-2026-000000</p>
+          <p style="font-size:var(--fs-sm);color:var(--color-grey-700);">Submission date: <span id="sub-date"></span></p>
+          <p style="font-size:var(--fs-sm);color:var(--color-grey-700);margin-top:var(--space-2);">Expected response: within 5 working days via the email you provided.</p>
+          <div style="margin-top:var(--space-6);display:flex;flex-wrap:wrap;gap:var(--space-3);justify-content:center;">
+            <a href="#" class="btn btn--primary" data-nav="home">Return home</a>
+            <button type="button" class="btn btn--outline" id="send-another">Send another message</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========== LOGIN PAGE ========== -->
+    <div class="page" id="page-login" data-page="login">
+      <div class="container" style="padding-block: var(--space-10);">
+        <div class="form-card" id="login-form-wrap">
+          <h1>Login</h1>
+          <p style="color:var(--color-grey-700);margin-bottom:var(--space-6);font-size:var(--fs-sm);">
+            Sign in to access your Jitume account. Public programme and centre information remains available without an account.
+          </p>
+
+          <div class="error-summary" id="login-error-summary" role="alert" tabindex="-1">
+            <h2>There is a problem</h2>
+            <ul id="login-error-list"></ul>
+          </div>
+
+          <form id="login-form" novalidate>
+            <div class="form-group" id="login-group-email">
+              <label for="login-email">Email address <span aria-hidden="true">*</span></label>
+              <input type="email" id="login-email" name="email" autocomplete="email" required aria-required="true">
+              <span class="error-msg" id="login-error-email">Enter a valid email address</span>
+            </div>
+            <div class="form-group" id="login-group-password" style="margin-top:var(--space-4);">
+              <label for="login-password">Password <span aria-hidden="true">*</span></label>
+              <input type="password" id="login-password" name="password" autocomplete="current-password" required aria-required="true" minlength="8">
+              <span class="error-msg" id="login-error-password">Enter your password</span>
+            </div>
+            <div style="margin-top:var(--space-4);display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--space-3);align-items:center;">
+              <div class="checkbox-group">
+                <input type="checkbox" id="login-remember" name="remember">
+                <label for="login-remember">Remember me</label>
+              </div>
+              <a href="#" style="font-size:var(--fs-sm);">Forgot password?</a>
+            </div>
+            <div style="margin-top:var(--space-6);">
+              <button type="submit" class="btn btn--primary btn--block">Sign in</button>
+            </div>
+          </form>
+
+          <p style="margin-top:var(--space-6);text-align:center;font-size:var(--fs-sm);color:var(--color-grey-700);">
+            Don’t have an account? <a href="#" data-nav="signup">Create one</a>
+          </p>
+        </div>
+
+        <div class="success-panel" id="login-success" style="display:none;">
+          <div class="success-panel__icon" aria-hidden="true">✓</div>
+          <h2 style="color:var(--color-navy);margin-bottom:var(--space-2);">Signed in (demo)</h2>
+          <p style="color:var(--color-grey-700);">This is a front-end prototype. No real authentication is performed.</p>
+          <div style="margin-top:var(--space-6);">
+            <a href="#" class="btn btn--primary" data-nav="home">Continue to home</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========== SIGN UP PAGE ========== -->
+    <div class="page" id="page-signup" data-page="signup">
+      <div class="container" style="padding-block: var(--space-10);">
+        <div class="form-card" id="signup-form-wrap">
+          <h1>Create an account</h1>
+          <div class="privacy">
+            <strong>Privacy notice:</strong> We collect the details below to create your account and communicate about programmes. See our <a href="#">privacy notice</a>. You can still browse public content without registering.
+          </div>
+
+          <div class="error-summary" id="signup-error-summary" role="alert" tabindex="-1">
+            <h2>There is a problem</h2>
+            <ul id="signup-error-list"></ul>
+          </div>
+
+          <form id="signup-form" novalidate>
+            <div class="form-group" id="signup-group-name">
+              <label for="signup-name">Full name <span aria-hidden="true">*</span></label>
+              <input type="text" id="signup-name" name="full_name" autocomplete="name" required aria-required="true">
+              <span class="error-msg" id="signup-error-name">Enter your full name</span>
+            </div>
+            <div class="form-group" id="signup-group-email" style="margin-top:var(--space-4);">
+              <label for="signup-email">Email address <span aria-hidden="true">*</span></label>
+              <input type="email" id="signup-email" name="email" autocomplete="email" required aria-required="true">
+              <span class="hint">We’ll use this to verify your account and send important updates.</span>
+              <span class="error-msg" id="signup-error-email">Enter a valid email address</span>
+            </div>
+            <div class="form-group" id="signup-group-phone" style="margin-top:var(--space-4);">
+              <label for="signup-phone">Phone number (optional)</label>
+              <input type="tel" id="signup-phone" name="phone" autocomplete="tel" placeholder="+254 7XX XXX XXX">
+              <span class="hint">Kenyan mobile number preferred.</span>
+            </div>
+            <div class="form-group" id="signup-group-password" style="margin-top:var(--space-4);">
+              <label for="signup-password">Password <span aria-hidden="true">*</span></label>
+              <input type="password" id="signup-password" name="password" autocomplete="new-password" required aria-required="true" minlength="8">
+              <span class="hint">At least 8 characters.</span>
+              <span class="error-msg" id="signup-error-password">Enter a password of at least 8 characters</span>
+            </div>
+            <div class="form-group" id="signup-group-confirm" style="margin-top:var(--space-4);">
+              <label for="signup-confirm">Confirm password <span aria-hidden="true">*</span></label>
+              <input type="password" id="signup-confirm" name="password_confirmation" autocomplete="new-password" required aria-required="true" minlength="8">
+              <span class="error-msg" id="signup-error-confirm">Passwords must match</span>
+            </div>
+            <div class="form-group" id="signup-group-role" style="margin-top:var(--space-4);">
+              <label for="signup-role">I am primarily a… <span aria-hidden="true">*</span></label>
+              <select id="signup-role" name="role" required aria-required="true">
+                <option value="">Select one</option>
+                <option value="learner">Learner / youth</option>
+                <option value="volunteer">Volunteer / mentor</option>
+                <option value="trainer">Trainer / institution staff</option>
+                <option value="partner">Partner / sponsor</option>
+              </select>
+              <span class="error-msg" id="signup-error-role">Select the option that best describes you</span>
+            </div>
+            <div class="form-group" id="signup-group-consent" style="margin-top:var(--space-4);">
+              <div class="checkbox-group">
+                <input type="checkbox" id="signup-consent" name="consent" required aria-required="true">
+                <label for="signup-consent">I agree to the <a href="#">terms of use</a> and <a href="#">privacy notice</a>. <span aria-hidden="true">*</span></label>
+              </div>
+              <span class="error-msg" id="signup-error-consent">You must agree before creating an account</span>
+            </div>
+            <div style="margin-top:var(--space-6);">
+              <button type="submit" class="btn btn--primary btn--block">Create account</button>
+            </div>
+          </form>
+
+          <p style="margin-top:var(--space-6);text-align:center;font-size:var(--fs-sm);color:var(--color-grey-700);">
+            Already have an account? <a href="#" data-nav="login">Sign in</a>
+          </p>
+        </div>
+
+        <div class="success-panel" id="signup-success" style="display:none;">
+          <div class="success-panel__icon" aria-hidden="true">✓</div>
+          <h2 style="color:var(--color-navy);margin-bottom:var(--space-2);">Account created (demo)</h2>
+          <p style="color:var(--color-grey-700);">In a live system you would receive a verification email. This prototype does not store credentials or send real emails.</p>
+          <p class="ref-number" id="signup-ref">JIT-REG-000000</p>
+          <div style="margin-top:var(--space-6);display:flex;flex-wrap:wrap;gap:var(--space-3);justify-content:center;">
+            <a href="#" class="btn btn--primary" data-nav="login">Go to login</a>
+            <a href="#" class="btn btn--outline" data-nav="home">Return home</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <a href="#" class="logo" data-nav="home" style="color:#fff;">
+            <span class="logo__mark">JT</span>
+            <span class="logo__text">JITUME</span>
+          </a>
+          <p>National public website for the Jitume Digital Enablement Programme — skills, opportunities and impact for Kenyan youth.</p>
+        </div>
+        <div class="footer__col">
+          <h3>Explore</h3>
+          <ul>
+            <li><a href="#" data-nav="programmes">Programmes</a></li>
+            <li><a href="#" data-nav="opportunities">Opportunities</a></li>
+            <li><a href="#" data-nav="centres">Centres</a></li>
+            <li><a href="#" data-nav="impact">Impact</a></li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <h3>Participate</h3>
+          <ul>
+            <li><a href="#" data-nav="get-involved">Get involved</a></li>
+            <li><a href="#" data-nav="contact">Contact</a></li>
+            <li><a href="#">Help & FAQs</a></li>
+            <li><a href="#">Feedback</a></li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <h3>Legal</h3>
+          <ul>
+            <li><a href="#">Privacy notice</a></li>
+            <li><a href="#">Terms of use</a></li>
+            <li><a href="#">Cookie notice</a></li>
+            <li><a href="#">Accessibility statement</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <p>© 2026 Republic of Kenya · JITUME TVET. All rights reserved.</p>
+        <p>Last updated: 12 August 2026 · <a href="#">Sitemap</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <button type="button" class="back-to-top" id="back-to-top" aria-label="Back to top">↑</button>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // ----- Navigation (SPA-style page switching) -----
+      const pages = document.querySelectorAll('.page');
+      const navLinks = document.querySelectorAll('[data-nav]');
+      const navToggle = document.getElementById('nav-toggle');
+      const primaryNav = document.getElementById('primary-nav');
+
+      function showPage(id) {
+        pages.forEach(p => {
+          p.classList.toggle('is-active', p.dataset.page === id);
+        });
+        // Update aria-current on nav
+        document.querySelectorAll('.primary-nav a').forEach(a => {
+          if (a.dataset.nav === id) a.setAttribute('aria-current', 'page');
+          else a.removeAttribute('aria-current');
+        });
+        // Close mobile menu
+        primaryNav.classList.remove('is-open');
+        navToggle.setAttribute('aria-expanded', 'false');
+        // Scroll to top
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        // Focus main for accessibility
+        const main = document.getElementById('main');
+        if (main) main.focus({ preventScroll: true });
+      }
+
+      navLinks.forEach(link => {
+        link.addEventListener('click', function (e) {
+          e.preventDefault();
+          const target = this.dataset.nav;
+          if (target) showPage(target);
+        });
+      });
+
+      // Mobile menu
+      navToggle.addEventListener('click', function () {
+        const open = primaryNav.classList.toggle('is-open');
+        this.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+
+      // Close menu on Escape
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && primaryNav.classList.contains('is-open')) {
+          primaryNav.classList.remove('is-open');
+          navToggle.setAttribute('aria-expanded', 'false');
+          navToggle.focus();
+        }
+      });
+
+      // ----- Centre finder (demo) -----
+      document.getElementById('centre-finder-form')?.addEventListener('submit', function (e) {
+        e.preventDefault();
+        showPage('centres');
+      });
+
+      // ----- Programme filters (demo) -----
+      document.getElementById('prog-filters')?.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const count = document.getElementById('prog-count');
+        if (count) count.textContent = 'Showing filtered programmes (demo — all 3 still visible)';
+      });
+
+      // ----- Contact form validation & success -----
+      const form = document.getElementById('contact-form');
+      const errorSummary = document.getElementById('error-summary');
+      const errorList = document.getElementById('error-list');
+      const formWrap = document.getElementById('contact-form-wrap');
+      const successPanel = document.getElementById('success-panel');
+
+      const fields = {
+        name: { el: document.getElementById('full-name'), group: document.getElementById('group-name'), msg: 'Enter your full name' },
+        email: { el: document.getElementById('email'), group: document.getElementById('group-email'), msg: 'Enter a valid email address' },
+        subject: { el: document.getElementById('subject'), group: document.getElementById('group-subject'), msg: 'Select a subject' },
+        message: { el: document.getElementById('message'), group: document.getElementById('group-message'), msg: 'Enter your message' },
+        consent: { el: document.getElementById('consent'), group: document.getElementById('group-consent'), msg: 'You must agree before submitting' }
+      };
+
+      function validateEmail(v) {
+        return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+      }
+
+      function clearErrors() {
+        errorSummary.classList.remove('is-visible');
+        errorList.innerHTML = '';
+        Object.values(fields).forEach(f => {
+          f.group.classList.remove('is-invalid');
+          f.el.removeAttribute('aria-invalid');
+          f.el.removeAttribute('aria-describedby');
+        });
+      }
+
+      function showErrors(errors) {
+        errorList.innerHTML = '';
+        errors.forEach(({ id, msg }) => {
+          const li = document.createElement('li');
+          const a = document.createElement('a');
+          a.href = '#' + id;
+          a.textContent = msg;
+          a.addEventListener('click', function (e) {
+            e.preventDefault();
+            document.getElementById(id)?.focus();
+          });
+          li.appendChild(a);
+          errorList.appendChild(li);
+        });
+        errorSummary.classList.add('is-visible');
+        errorSummary.focus();
+      }
+
+      form?.addEventListener('submit', function (e) {
+        e.preventDefault();
+        clearErrors();
+        const errors = [];
+
+        if (!fields.name.el.value.trim()) {
+          fields.name.group.classList.add('is-invalid');
+          fields.name.el.setAttribute('aria-invalid', 'true');
+          fields.name.el.setAttribute('aria-describedby', 'error-name');
+          errors.push({ id: 'full-name', msg: fields.name.msg });
+        }
+        if (!fields.email.el.value.trim() || !validateEmail(fields.email.el.value.trim())) {
+          fields.email.group.classList.add('is-invalid');
+          fields.email.el.setAttribute('aria-invalid', 'true');
+          fields.email.el.setAttribute('aria-describedby', 'error-email');
+          errors.push({ id: 'email', msg: fields.email.msg });
+        }
+        if (!fields.subject.el.value) {
+          fields.subject.group.classList.add('is-invalid');
+          fields.subject.el.setAttribute('aria-invalid', 'true');
+          fields.subject.el.setAttribute('aria-describedby', 'error-subject');
+          errors.push({ id: 'subject', msg: fields.subject.msg });
+        }
+        if (!fields.message.el.value.trim()) {
+          fields.message.group.classList.add('is-invalid');
+          fields.message.el.setAttribute('aria-invalid', 'true');
+          fields.message.el.setAttribute('aria-describedby', 'error-message');
+          errors.push({ id: 'message', msg: fields.message.msg });
+        }
+        if (!fields.consent.el.checked) {
+          fields.consent.group.classList.add('is-invalid');
+          fields.consent.el.setAttribute('aria-invalid', 'true');
+          fields.consent.el.setAttribute('aria-describedby', 'error-consent');
+          errors.push({ id: 'consent', msg: fields.consent.msg });
+        }
+
+        if (errors.length) {
+          showErrors(errors);
+          return;
+        }
+
+        // Success (demo — no real POST)
+        const ref = 'JIT-2026-' + String(Math.floor(Math.random() * 900000) + 100000);
+        document.getElementById('ref-number').textContent = ref;
+        document.getElementById('sub-date').textContent = new Date().toLocaleDateString('en-KE', {
+          year: 'numeric', month: 'long', day: 'numeric'
+        });
+        formWrap.style.display = 'none';
+        successPanel.classList.add('is-visible');
+        successPanel.focus();
+      });
+
+      document.getElementById('send-another')?.addEventListener('click', function () {
+        form.reset();
+        clearErrors();
+        successPanel.classList.remove('is-visible');
+        formWrap.style.display = 'block';
+        document.getElementById('full-name')?.focus();
+      });
+
+      // ----- Login form -----
+      const loginForm = document.getElementById('login-form');
+      const loginErrorSummary = document.getElementById('login-error-summary');
+      const loginErrorList = document.getElementById('login-error-list');
+      const loginFormWrap = document.getElementById('login-form-wrap');
+      const loginSuccess = document.getElementById('login-success');
+
+      loginForm?.addEventListener('submit', function (e) {
+        e.preventDefault();
+        loginErrorSummary.classList.remove('is-visible');
+        loginErrorList.innerHTML = '';
+        document.getElementById('login-group-email')?.classList.remove('is-invalid');
+        document.getElementById('login-group-password')?.classList.remove('is-invalid');
+
+        const email = document.getElementById('login-email');
+        const password = document.getElementById('login-password');
+        const errors = [];
+
+        if (!email.value.trim() || !validateEmail(email.value.trim())) {
+          document.getElementById('login-group-email').classList.add('is-invalid');
+          email.setAttribute('aria-invalid', 'true');
+          errors.push({ id: 'login-email', msg: 'Enter a valid email address' });
+        }
+        if (!password.value) {
+          document.getElementById('login-group-password').classList.add('is-invalid');
+          password.setAttribute('aria-invalid', 'true');
+          errors.push({ id: 'login-password', msg: 'Enter your password' });
+        }
+
+        if (errors.length) {
+          errors.forEach(({ id, msg }) => {
+            const li = document.createElement('li');
+            const a = document.createElement('a');
+            a.href = '#' + id;
+            a.textContent = msg;
+            a.addEventListener('click', function (ev) { ev.preventDefault(); document.getElementById(id)?.focus(); });
+            li.appendChild(a);
+            loginErrorList.appendChild(li);
+          });
+          loginErrorSummary.classList.add('is-visible');
+          loginErrorSummary.focus();
+          return;
+        }
+
+        // Demo success only — no credentials stored or sent
+        loginFormWrap.style.display = 'none';
+        loginSuccess.style.display = 'block';
+        loginSuccess.focus();
+      });
+
+      // ----- Sign up form -----
+      const signupForm = document.getElementById('signup-form');
+      const signupErrorSummary = document.getElementById('signup-error-summary');
+      const signupErrorList = document.getElementById('signup-error-list');
+      const signupFormWrap = document.getElementById('signup-form-wrap');
+      const signupSuccess = document.getElementById('signup-success');
+
+      signupForm?.addEventListener('submit', function (e) {
+        e.preventDefault();
+        signupErrorSummary.classList.remove('is-visible');
+        signupErrorList.innerHTML = '';
+        ['signup-group-name','signup-group-email','signup-group-password','signup-group-confirm','signup-group-role','signup-group-consent']
+          .forEach(id => document.getElementById(id)?.classList.remove('is-invalid'));
+
+        const name = document.getElementById('signup-name');
+        const email = document.getElementById('signup-email');
+        const password = document.getElementById('signup-password');
+        const confirm = document.getElementById('signup-confirm');
+        const role = document.getElementById('signup-role');
+        const consent = document.getElementById('signup-consent');
+        const errors = [];
+
+        if (!name.value.trim()) {
+          document.getElementById('signup-group-name').classList.add('is-invalid');
+          errors.push({ id: 'signup-name', msg: 'Enter your full name' });
+        }
+        if (!email.value.trim() || !validateEmail(email.value.trim())) {
+          document.getElementById('signup-group-email').classList.add('is-invalid');
+          errors.push({ id: 'signup-email', msg: 'Enter a valid email address' });
+        }
+        if (!password.value || password.value.length < 8) {
+          document.getElementById('signup-group-password').classList.add('is-invalid');
+          errors.push({ id: 'signup-password', msg: 'Enter a password of at least 8 characters' });
+        }
+        if (password.value !== confirm.value) {
+          document.getElementById('signup-group-confirm').classList.add('is-invalid');
+          errors.push({ id: 'signup-confirm', msg: 'Passwords must match' });
+        }
+        if (!role.value) {
+          document.getElementById('signup-group-role').classList.add('is-invalid');
+          errors.push({ id: 'signup-role', msg: 'Select the option that best describes you' });
+        }
+        if (!consent.checked) {
+          document.getElementById('signup-group-consent').classList.add('is-invalid');
+          errors.push({ id: 'signup-consent', msg: 'You must agree before creating an account' });
+        }
+
+        if (errors.length) {
+          errors.forEach(({ id, msg }) => {
+            const li = document.createElement('li');
+            const a = document.createElement('a');
+            a.href = '#' + id;
+            a.textContent = msg;
+            a.addEventListener('click', function (ev) { ev.preventDefault(); document.getElementById(id)?.focus(); });
+            li.appendChild(a);
+            signupErrorList.appendChild(li);
+          });
+          signupErrorSummary.classList.add('is-visible');
+          signupErrorSummary.focus();
+          return;
+        }
+
+        // Demo success only
+        const ref = 'JIT-REG-' + String(Math.floor(Math.random() * 900000) + 100000);
+        document.getElementById('signup-ref').textContent = ref;
+        signupFormWrap.style.display = 'none';
+        signupSuccess.style.display = 'block';
+        signupSuccess.focus();
+      });
+
+      // ----- Back to top -----
+      const backBtn = document.getElementById('back-to-top');
+      window.addEventListener('scroll', function () {
+        if (window.scrollY > 400) backBtn.classList.add('is-visible');
+        else backBtn.classList.remove('is-visible');
+      });
+      backBtn.addEventListener('click', function () {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      // ----- Search trigger (demo) -----
+      document.getElementById('search-trigger')?.addEventListener('click', function () {
+        alert('Search would open a dialog or navigate to /search. This is a static prototype.');
+      });
+
+      // Make main focusable for skip link
+      document.getElementById('main').setAttribute('tabindex', '-1');
+    })();
+  </script>
+</body>
+</html>
