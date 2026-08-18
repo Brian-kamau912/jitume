@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(mv \"Videos\" \"videos\")",
+      "Bash(mv \"videos/The Jitume Program.mp4\" \"videos/jitume-program.mp4\")",
+      "Bash(mkdir -p \"C:\\\\Users\\\\MrHacker\\\\Desktop\\\\Jitume website\\\\.claude\")"
+    ]
+  }
+}
